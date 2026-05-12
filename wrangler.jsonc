@@ -1,0 +1,36 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "liberation-campaigns",
+	"main": "src/worker.tsx",
+	"compatibility_date": "2025-08-21",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"assets": {
+		"binding": "ASSETS"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"vars": {
+		"APP_URL": "https://liberation-campaigns.el-liberador.workers.dev"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "liberation-campaigns-db",
+			"database_id": "d7abd23c-974b-420e-965e-1c932034d071"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "KV",
+			"id": "c512297e68f84c2dab233540294b11db",
+			"remote": true
+		}
+	]
+	// Secrets (set via: wrangler secret put <NAME>):
+	//   RESEND_API_KEY
+	//   JWT_SECRET
+	//   TWFY_API_KEY
+}
